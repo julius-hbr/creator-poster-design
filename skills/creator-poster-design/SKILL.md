@@ -43,6 +43,8 @@ Model with hood/balaclava/ski goggles, brand or project name huge, layered with 
 - **Micro layer (the signature)**: tiny text blocks in mono or grotesque caps (Space Mono, IBM Plex Mono, Inter), widely tracked ("E S C A P E") or justified. Plus barcodes, coordinates, dates, "EST. 2026", "(01)", ®, crosshairs, thin frames around image details. They sit at edges and corners, never in the centre.
 - **Colour**: either black-and-white/desaturated + **one** saturated accent (orange lenses, blue goggles), or a duotone look (everything blue, everything orange-red).
 - **Texture**: grain, spray-mist edges, halftone, frosted-glass blur, crumpled paper.
+- **Type echoes the subject**: render the headline in the colour and material of a garment (e.g. blue balloon lettering matching a blue beanie), so it feels part of the image.
+- **Label fan concepts**: a note such as "Fan art, not affiliated · AI concept" as part of the micro text, not as a sticker.
 
 ### C. "Typographic Poster" (travel/car/editorial, ~1/6)
 The typography is the image. Examples: "NEPAL" in huge condensed type over Everest, "Seasons" as a serif with one italic swap letter, "DRIFTING" stacked five times and liquefied.
@@ -50,6 +52,8 @@ The typography is the image. Examples: "NEPAL" in huge condensed type over Evere
 - **Letter swap**: one single letter in italic/script instead of the base face (Se*a*sons, *A*ll in.).
 - **Data as decoration**: coordinates, altitude, weight, km/h small in corners or as a bottom line ("1198 KG · 340 KM/H · 800 HP").
 - Lots of white space, clean margins, calm areas.
+- **Chrome + type**: liquid 3D chrome flowing in front of and behind the letters, or one chrome word in front of a tone-on-tone word repeated 5–6×. Generate chrome lettering with Flux 3 Klein and check every word for spelling.
+- QR codes, URLs and contact bars turn a typographic poster into a flyer: leave them out.
 
 ---
 
@@ -72,6 +76,10 @@ Free equivalents (Canva or Google Fonts):
 | Heavy slab | Alfa Slab One |
 | Micro text | Space Mono, IBM Plex Mono, JetBrains Mono, Inter |
 | Script accent | Pinyon Script, Great Vibes, brush/graffiti elements |
+| Ultra-condensed (2026 trend) | Big Shoulders Display, Anton, League Gothic |
+| Futuristic / Y2K (one word only) | Unbounded, Michroma, Orbitron, Tilt Warp |
+
+Typefaces from Pinterest lists are often paid or free for personal use only. For sale and client work use only Google Fonts (OFL) or purchased licences. Lists with garbled names are AI-generated; those typefaces do not exist.
 
 ---
 
@@ -128,6 +136,7 @@ def contrast(a, b):
   - *Monochrome grey*: #0C0C0C · #3A3A3B · #9E9FA2 · #DFDED8 + one accent (#F42632 red, #3A99D5 blue or #EB7523 orange)
 - **Area ratio** about 60/30/10: base / second tone / accent (a starting value, not a law). The accent sits on the focal point (goggles, shoe, one word).
 - Never mix warm and cold, except as a deliberate contrast (orange embers on black).
+- **Palettes as lightness ladders**: most good palettes are steps within one colour family: darkest step = text, lightest = background, a middle step = area. Take only the hex values from palette presentations, not their gradients.
 
 ## 5. Composition
 
@@ -135,7 +144,7 @@ def contrast(a, b):
 - One focal point, one main axis. The centre axis is allowed and common.
 - **Headline position**: the vertical centre of the headline lies between 15 % and 55 % of the image height (references: 0.15–0.54, median ≈ 0.29). Measure before handing over.
 - **No tangents**: type, subject and image edges (horizon, stair edge, window frame, image border) never "just touch". Either clear distance (≥ 3–4 % of the image height) or a clear, deliberate overlap. Measure descenders too.
-- **Decide on symmetry**: if the photo is symmetrical, the type is centred too. Asymmetric type only on asymmetric images.
+- **Decide on symmetry**: if the photo is symmetrical, the type is centred too. Asymmetric type only on asymmetric images. For two-line headlines, put both lines and the subline on the same axis.
 - **Legibility with overlap**: the subject must never cover a letter needed to read the word ("sho up."). Put the head into a word gap or only at the baseline; break into two lines if necessary.
 - **Light logic**: if there is a visible light source, the headline gets lighter towards it (about ±20 %) so it looks lit within the scene.
 - **Grading instead of boxes**: if the background behind the type is too bright or busy, darken the zone with a soft gradient/vignette. Darken bright, hard objects at the edges so they don't pull the eye away.
@@ -146,6 +155,7 @@ def contrast(a, b):
 - **Cutting out**: with a clean plate (same image without the person) via difference mask, otherwise rembg plus alpha matting and colour decontamination. No edge blur or hard erosion.
 - **Depth layering**: background → headline → subject → micro text/tag. The subject in front of the headline is the strongest effect.
 - **Margins**: micro text keeps equal distances to all edges (about 4–6 % of the width).
+- Cut-out + blur/grain combined looks more premium than a smooth photo.
 
 ---
 
@@ -154,7 +164,7 @@ def contrast(a, b):
 1. **First impression**: focal point, eye path, mood in three words, why it doesn't look like an ad.
 2. **Style family**: A, B, C or a mix.
 3. **Composition**: format, grid/axis, white space, layers, number of competing elements.
-4. **Typography**: typeface (category) + free alternative, weight, tracking, case, number of typefaces, size ratio.
+4. **Typography**: typeface (category) + free alternative, weight, tracking, case, number of typefaces, size ratio, type as an image element?
 5. **Type colour vs. background**: hex of both colours, contrast (code above), colour relationship, how legibility is achieved.
 6. **Colour overall**: 3–5 hex values with area share, saturation/lightness, grading.
 7. **Image & texture**: photo/3D/collage, grain, blur, halftone, graphic elements.
@@ -176,7 +186,7 @@ Measuring colours: palette via KMeans (k=5) on a downscaled image; type vs. back
    - **Canva** (connector): see `canva-production`. Hand over only the concept (style family, hex colours, typefaces, exact text, placement). Show a preview and get approval before `commit`.
    - **AI base image**: see `comfyui-image-generation`. Reserve space for the headline in the prompt and write "no text", unless lettering should deliberately be rendered. No generic "golden hour"; name a concrete light source.
    - **Locally as PNG** (exact typographic control): Python/PIL or HTML→PNG with the typefaces from section 2. Layers: background photo → grading → headline → cut-out subject → micro text → grain.
-4. **Self-review** (section 8). Then a second round only to **refine**, not to add: instead of adding another element, ask how the existing ones can work better together.
+4. **Self-review** (section 8). Then a second round only to **refine**, not to add: instead of adding another element, ask how the existing ones can work better together (a principle from Anthropic's canvas-design skill).
 5. Hand over the result with 1–2 sentences about the concept, plus the headline contrast value.
 
 ## 8. Quality check before handover
@@ -197,6 +207,6 @@ Measuring colours: palette via KMeans (k=5) on a downscaled image; type vs. back
 - [ ] No element taken directly from a reference
 - [ ] AI image: believable head-to-body ratio, sky not blown out, no cold colour cast, series consistent in colour
 - [ ] Text in the AI image checked letter by letter at full resolution
-- [ ] Image source licensed for the intended use
+- [ ] Image source licensed for the intended use (commercial → no research-licence model; Canva elements not as a logo)
 - [ ] When publishing: photorealistic AI images that could pass as real are labelled; paid collaborations labelled as "ad"
 - [ ] New version saved as a new file, nothing overwritten
